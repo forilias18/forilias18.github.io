@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>our birthday</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#fbe4ea; --rose:#e79ab4; --mauve:#6b3a5b; --lav:#b9a6d9; --paper:#fffaf6;
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes','Brush Script MT',cursive; --sig:'Pinyon Script','Great Vibes',cursive;
+  --ease:cubic-bezier(.65,.02,.25,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;font-family:var(--serif);color:var(--mauve);
+  background:radial-gradient(circle at 25% 15%,#fff1f4 0,transparent 55%),radial-gradient(circle at 80% 90%,#eadcf6 0,transparent 55%),linear-gradient(160deg,#fbe4ea,#f6d3e1)}
+#app{position:fixed;inset:0}
+
+/* page system */
+.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem 1rem 8rem;
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease,visibility 0s .8s}
+.page.active{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform .9s ease}
+
+/* signature */
+#sig{position:fixed;right:calc(1.1rem + env(safe-area-inset-right,0px));bottom:calc(.9rem + env(safe-area-inset-bottom,0px));
+  font:1.7rem/1 var(--sig);color:var(--mauve);opacity:.8;z-index:30;pointer-events:none;transition:color 1.2s}
+#app[data-page="3"] #sig{color:#f6d9e8}
+
+/* next button */
+.next{position:absolute;right:1.25rem;bottom:calc(3.7rem + env(safe-area-inset-bottom,0px));z-index:5;
+  font:600 1.12rem var(--serif);letter-spacing:.04em;color:var(--mauve);cursor:pointer;
+  background:rgba(255,255,255,.6);border:1px solid rgba(107,58,91,.3);border-radius:99px;padding:.6rem 1.4rem;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:box-shadow .3s,transform .3s,opacity .8s}
+.next:hover{box-shadow:0 0 18px rgba(231,154,180,.7);transform:translateY(-2px)}
+.next:focus-visible,.music:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.next.hide{opacity:0;pointer-events:none}
+
+/* page 1 */
+#p1 h1{margin:0;font:400 clamp(3rem,13vw,6.2rem)/1.15 var(--script);text-align:center;color:var(--mauve);
+  text-shadow:0 0 28px rgba(255,255,255,.9);animation:rise 2.2s ease both,float 6s ease-in-out 2.2s infinite}
+.tw{position:absolute;color:var(--rose);opacity:.45;animation:twinkle 4s ease-in-out infinite;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.7)}}
+
+/* page 2: journal */
+.book{position:relative;width:min(94vw,420px);height:min(calc(100vh - 12rem),600px);height:min(calc(100svh - 12rem),600px);
+  perspective:1500px;transform:rotate(-2.5deg) translateY(14px);transition:transform 1.8s ease;filter:drop-shadow(0 20px 28px rgba(107,58,91,.28))}
+.book.open{transform:none}
+.sheet{position:absolute;inset:0;background:var(--paper);border-radius:6px 16px 16px 6px;
+  box-shadow:3px 3px 0 #f3dde4,6px 6px 0 #ecc9d6,0 0 0 1px rgba(231,154,180,.4)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:1.9rem;width:1px;background:rgba(231,154,180,.55);z-index:1}
+.deco span{position:absolute;color:var(--rose);opacity:.4;z-index:0}
+.paper{--lh:1.7rem;position:absolute;inset:0;padding:var(--lh) 1.5rem 1.2rem 2.5rem;overflow-y:auto;scroll-behavior:smooth;z-index:2;
+  font:italic 500 1.16rem/var(--lh) var(--serif);color:#5a3350;
+  background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),rgba(231,154,180,.32) calc(var(--lh) - 1px) var(--lh)) local;scrollbar-width:none}
+.paper::-webkit-scrollbar{width:0}
+.paper p{margin:0 0 var(--lh)}
+.paper p.we{font:400 2.1rem/calc(var(--lh)*2) var(--script);color:var(--rose);margin:0;transition:text-shadow 1.5s}
+.paper p.we.done{text-shadow:0 0 14px rgba(231,154,180,.7)}
+.ch{opacity:0;transition:opacity .2s}
+.ch.on{opacity:1}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;z-index:3}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 18px 18px 6px}
+.front{background:linear-gradient(135deg,#f7b6cb,#ee94b3);box-shadow:inset 6px 0 10px rgba(107,58,91,.2),inset 0 0 0 7px rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:#fff6f9;text-align:center}
+.front .band{position:absolute;top:0;bottom:0;right:2.2rem;width:12px;background:rgba(193,86,125,.5)}
+.front .ct{font:400 clamp(2.4rem,10vw,3.2rem)/1.1 var(--script);text-shadow:0 2px 8px rgba(160,60,100,.35)}
+.front .cm{letter-spacing:.5em;opacity:.85}
+.back{transform:rotateY(180deg);background:linear-gradient(135deg,#f9c8d8,#f2a9c1)}
+.book.open .cover{animation:flip 1.9s var(--ease) forwards,gone .5s ease 1.45s forwards}
+@keyframes flip{to{transform:rotateY(-172deg)}}
+@keyframes gone{to{opacity:0}}
+
+/* page 3: galaxy */
+#galaxy{position:fixed;inset:0;opacity:0;transition:opacity 2s ease;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#2b1d4d 0%,#4a2a63 55%,#7b3f6e 120%)}
+#app[data-page="3"] #galaxy{opacity:1}
+#galaxy .neb{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 40s ease-in-out infinite alternate}
+.n1{left:-20vmax;top:-18vmax;background:radial-gradient(circle,#e58db4 0,transparent 65%)}
+.n2{right:-22vmax;bottom:-24vmax;background:radial-gradient(circle,#8d77d6 0,transparent 65%);animation-duration:55s!important}
+.n3{left:25vw;top:30vh;width:50vmax;height:50vmax;opacity:.28;background:radial-gradient(circle,#f5b7d0 0,transparent 65%)}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;top:9vh;left:9vw;width:54px;height:54px;border-radius:50%;box-shadow:inset -15px -6px 0 0 #ffeef5;
+  filter:drop-shadow(0 0 12px rgba(255,220,235,.7));animation:float 8s ease-in-out infinite}
+#p3 h2{position:relative;margin:0;max-width:18ch;text-align:center;text-wrap:balance;font:italic 500 clamp(2rem,7.5vw,3.4rem)/1.35 var(--serif);
+  color:#fff1f6;text-shadow:0 0 22px rgba(246,196,220,.55)}
+.music{position:fixed;left:calc(1.1rem + env(safe-area-inset-left,0px));bottom:calc(.9rem + env(safe-area-inset-bottom,0px));z-index:30;
+  font:500 .95rem var(--serif);letter-spacing:.04em;color:#f6d9e8;background:rgba(255,255,255,.1);border:1px solid rgba(246,217,232,.35);
+  border-radius:99px;padding:.4rem 1rem;cursor:pointer;opacity:0;visibility:hidden;transition:opacity 1s ease 1.2s,visibility 0s}
+#app[data-page="3"] .music{opacity:1;visibility:visible}
+.music.nomusic{display:none}
+
+@media (max-width:480px){
+  .paper{--lh:1.42rem;font-size:1.02rem;padding:var(--lh) 1rem 1rem 2.1rem}
+  .paper p.we{font-size:1.8rem}
+  .sheet::before{left:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #p1 h1,.tw,.moon,#galaxy .neb{animation:none}
+  .book.open .cover{animation-duration:.01s,.01s;animation-delay:0s}
+}
+</style>
+</head>
+<body>
+<div id="app" data-page="1">
+
+  <div id="galaxy" aria-hidden="true">
+    <div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div>
+    <canvas id="stars"></canvas><div class="moon"></div>
+  </div>
+
+  <section class="page active" id="p1">
+    <span class="tw" style="left:14%;top:22%;font-size:1rem">✦</span>
+    <span class="tw" style="left:82%;top:30%;font-size:.8rem;animation-delay:-1.5s">♡</span>
+    <span class="tw" style="left:70%;top:68%;font-size:1.1rem;animation-delay:-2.5s">✦</span>
+    <span class="tw" style="left:20%;top:64%;font-size:.8rem;animation-delay:-.8s">♡</span>
+    <span class="tw" style="left:48%;top:14%;font-size:.7rem;animation-delay:-3s">✧</span>
+    <h1>for my dearest</h1>
+    <button class="next" id="n1">Next</button>
+  </section>
+
+  <section class="page" id="p2">
+    <div class="book" id="book">
+      <div class="sheet">
+        <div class="deco" aria-hidden="true">
+          <span style="right:1rem;top:.7rem;font-size:1rem">✦</span>
+          <span style="right:2.6rem;top:1.9rem;font-size:.7rem">♡</span>
+          <span style="left:2.4rem;bottom:.8rem;font-size:.9rem">♡</span>
+          <span style="right:1.2rem;bottom:1.1rem;font-size:.8rem">✧</span>
+          <span style="left:55%;bottom:2.6rem;font-size:.65rem">✦</span>
+        </div>
+        <div class="paper" id="paper"></div>
+      </div>
+      <div class="cover" aria-hidden="true">
+        <div class="face front"><div class="band"></div><div class="ct">our birthday</div><div class="cm">✦ ♡ ✦</div></div>
+        <div class="face back"></div>
+      </div>
+    </div>
+    <button class="next hide" id="n2">Next (You can skip now)</button>
+  </section>
+
+  <section class="page" id="p3">
+    <h2 id="line"></h2>
+  </section>
+
+  <button class="music" id="music" title="Play or pause the music">Play</button>
+  <div id="sig">k.i</div>
+  <audio id="song" preload="auto"></audio>
+</div>
+
+<script>
+/* ---- EDIT HERE: texts, audio file, typing speed ---- */
+var CONFIG = {
+  audio: "take-me-there.mp3",   // put this file next to index.html
+  speed: 30,                    // milliseconds per character
+  letter: [
+    "I just want you to know how happy I am to have you in my life, to have you by my side, and to feel all the happiness you bring me.",
+    "Happy 18th birthday, my dearest.",
+    "You’re turning 18, and you’re about to experience a whole new chapter of your life. And here I am, wishing that this new chapter brings you nothing but the best things in the world.",
+    "And by the best things, I mean everything in this world that makes you happy and brings a smile to your face. (Especially me.)",
+    "I love you. And never forget that…"
+  ],
+  we: "You and I are WE.",
+  galaxy: "With you, everything feels unreal."
+};
+/* ---------------------------------------------------- */
+
+function $(id){return document.getElementById(id)}
+var app=$('app'), pages=[$('p1'),$('p2'),$('p3')], cur=0, busy=false, timers=[];
+
+function spansFor(el,text){
+  var out=[],i,s;
+  for(i=0;i<text.length;i++){s=document.createElement('span');s.className='ch';s.textContent=text.charAt(i);el.appendChild(s);out.push(s)}
+  return out;
+}
+function typeAll(spans,onStep,done){
+  var i=0;
+  (function tick(){
+    if(i>=spans.length){if(done)done();return}
+    var sp=spans[i];sp.classList.add('on');if(onStep)onStep(sp,i);
+    var c=sp.textContent,n=spans[i+1],end=!n||n.textContent===' ',d=CONFIG.speed;
+    if(end&&/[.!?…]/.test(c))d*=5;else if(end&&c===',')d*=3;
+    i++;timers.push(setTimeout(tick,d));
+  })();
+}
+
+function go(n,after){
+  if(busy||n===cur)return;busy=true;
+  pages[cur].classList.remove('active');
+  app.setAttribute('data-page',n+1);
+  setTimeout(function(){
+    pages[n].classList.add('active');cur=n;
+    if(after)after();
+    setTimeout(function(){busy=false},900);
+  },700);
+}
+
+/* page 2: journal */
+function openJournal(){
+  var book=$('book'),paper=$('paper');
+  paper.innerHTML='';
+  var all=[],p;
+  CONFIG.letter.forEach(function(t){p=document.createElement('p');paper.appendChild(p);all=all.concat(spansFor(p,t))});
+  var we=document.createElement('p');we.className='we';paper.appendChild(we);
+  all=all.concat(spansFor(we,CONFIG.we));
+  setTimeout(function(){book.classList.add('open')},600);
+  setTimeout(function(){
+    typeAll(all,function(sp,i){
+      if(i%6===0){var need=sp.offsetTop-paper.clientHeight+paper.clientHeight*.3;if(need>paper.scrollTop)paper.scrollTop=need}
+    },function(){
+      we.classList.add('done');paper.scrollTop=paper.scrollHeight;
+      $('n2').classList.remove('hide');
+    });
+  },2300);
+}
+
+/* music: one audio element only */
+var song=$('song'),mbtn=$('music'),musicStarted=false;
+function setLabel(){mbtn.textContent=song.paused?'Play':'Pause'}
+song.addEventListener('play',setLabel);song.addEventListener('pause',setLabel);song.addEventListener('ended',setLabel);
+song.addEventListener('error',function(){mbtn.classList.add('nomusic')});
+function startMusic(){
+  if(musicStarted)return;musicStarted=true;
+  song.src=CONFIG.audio;
+  var pr=song.play();
+  if(pr&&pr.catch)pr.catch(function(){setLabel()});
+}
+mbtn.onclick=function(){if(!song.src){startMusic();return}if(song.paused){song.play().catch(function(){})}else song.pause()};
+
+/* page 3: galaxy */
+var galaxyStarted=false;
+function enterGalaxy(){
+  if(galaxyStarted)return;galaxyStarted=true;
+  var h=$('line');setTimeout(function(){typeAll(spansFor(h,CONFIG.galaxy))},1400);
+  runStars();
+}
+function runStars(){
+  var cv=$('stars'),cx=cv.getContext('2d'),W,H,stars=[],dust=[],cols=['#ffffff','#ffd9e8','#e3d9ff'],
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);seed()}
+  function seed(){
+    var i,n=Math.round(W*H/6500);stars=[];dust=[];
+    for(i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:.5+Math.random()*1.3,v:.02+Math.random()*.07,c:cols[i%3]});
+    for(i=0;i<26;i++)dust.push({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*5,vy:.1+Math.random()*.2,a:.12+Math.random()*.2});
+  }
+  function draw(t){
+    cx.clearRect(0,0,W,H);var i,s,g;
+    for(i=0;i<stars.length;i++){
+      s=stars[i];cx.globalAlpha=reduce?.7:.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));
+      cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+      if(!reduce){s.x+=s.v;if(s.x>W+2)s.x=-2}
+    }
+    for(i=0;i<dust.length;i++){
+      s=dust[i];g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*3);
+      g.addColorStop(0,'rgba(255,214,232,'+s.a+')');g.addColorStop(1,'rgba(255,214,232,0)');
+      cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,s.r*3,0,6.283);cx.fill();
+      if(!reduce){s.y-=s.vy;if(s.y<-20){s.y=H+20;s.x=Math.random()*W}}
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  size();addEventListener('resize',function(){size();if(reduce)draw(0)});
+  requestAnimationFrame(draw);
+}
+
+/* navigation */
+$('n1').onclick=function(){go(1,openJournal)};
+$('n2').onclick=function(){startMusic();go(2,enterGalaxy)};
+</script>
+</body>
+</html>
